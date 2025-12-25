@@ -1,0 +1,51 @@
+
+1.  Create a table, insert values into it and display result using single row subquery and multi row subquery.
+Single row subquery:
+   select emp_id,name,dept_id,manager_id
+   from employees1
+   where salary<(SELECT AVG(salary) from employees1);
+OUTPUT:
+    emp_id name dept_id manager_id
+    103	 sasi	    101  	2
+    104	 ranjith 	102	  3
+    105	 sanjay	  101	  2
+    107	 karthi    104	  3
+   
+Multi row subquery:
+   select name,dept_id
+   from employees1
+   where dept_id in(select dept_id from employees1 where manager_id=3);
+OUTPUT:
+   Name   dept_id   
+   sasi	    102
+   deva	    103
+   varutha  198
+   sai	    105
+   dharma 	127
+
+2. What is the difference between RANK() and DENSE_RANK() ? Write sample query for both and display output.
+   select emp_id,name,dept_id,manager_id,salary,
+   Rank() over(partition by manager_id order by salary) as Rank
+   from employees1;
+
+emp_id  name    dept_id   manager_id      salary    Rank
+109	 vijay	     106	        3	          30000  	   5
+108	 jeeva	     105          3          	28000 	   3
+107	 vellai	     104	        3	          23000 	   1
+106	 karan   	   103	        3	          28000 	   3
+105	 srini	     101	        2	          25000	     2
+104	 sasi        102	        3	          23000      1
+103	 linga       101     	    2      	    20000 	   1
+
+
+select emp_id,name,dept_id,manager_id,salary,
+Dense_Rank() over(partition by manager_id order by salary) as Total
+from employees1;
+emp_id  name     dept_id   manager_id   salary    Dense_Rank
+103	    sasi	     101	      2	         20000    	  1
+105	    deva       101	      2	         25000	      2
+104	   ashwin      102	      3	         23000	      1
+107	   sumit	     104	      3	         23000	      1
+106	   stephen	   103	      3          28000	      2
+108	   sabari      105	      3	         28000	      2
+109	   kamesh 	   106	      3	         30000	      3
